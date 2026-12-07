@@ -1,0 +1,25 @@
+(1) 8*-2
+カッコで閉じられておらず，負の数をかける際の表記として違法である
+=> -が一つの値と認識され，数として演算ができていない
+
+(2) int_of_string "0xfg"
+0x...は16進数であるが，'g'は16進数の要素ではないため対応するintにできない
+
+(3) int_of_float -0.7
+カッコで閉じられていないため-0.7 を一つのfloatと認識できず，int_of_floatの引数の型が合わない
+=> そもそも-はintの演算子である．-0.7に対しては-.を使うべきである（下記）
+
+--------------
+# 8*-2;;
+Error: Unbound value ( *- )
+# int_of_string "0xfg";;
+Exception: Failure "int_of_string".
+# int_of_float -0.7;;
+Error: The value int_of_float has type float -> int
+       but an expression was expected of type int
+# (-);;
+- : int -> int -> int = <fun>
+# (-.);;
+- : float -> float -> float = <fun>
+# -.0.7;;
+- : float = -0.7
